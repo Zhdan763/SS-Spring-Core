@@ -7,5 +7,6 @@ public enum Command {
     ACCOUNT_CLOSE,
     ACCOUNT_DEPOSIT,
     ACCOUNT_TRANSFER,
-    ACCOUNT_WITHDRAW
+    ACCOUNT_WITHDRAW,
+    EXIT
 }

@@ -1,7 +1,6 @@
 package com.example.spring.core.project.listener;
 
-import com.example.spring.core.project.user.User;
-import com.example.spring.core.project.user.UserService;
+import com.example.spring.core.project.UserAccountService;
 import org.springframework.stereotype.Component;
 
 import java.util.Scanner;
@@ -9,21 +8,19 @@ import java.util.Scanner;
 @Component
 public class UserCreateCommand implements OperationCommand {
     private final Scanner scanner;
-    private final UserService userService;
+    private final UserAccountService userAccountService;
 
-    public UserCreateCommand(Scanner scanner, UserService userService) {
+    public UserCreateCommand(Scanner scanner, UserAccountService userAccountService) {
         this.scanner = scanner;
-        this.userService = userService;
+        this.userAccountService = userAccountService;
     }
 
     @Override
     public void execute() {
         System.out.println("Enter login:\n");
         String login = scanner.nextLine();
-        checkLogin(login);
-        var user = userService.createUser(login);
+        var user = userAccountService.userCreate(login);
         System.out.println("User created: " + user.toString());
-
     }
 
     @Override
@@ -31,13 +28,5 @@ public class UserCreateCommand implements OperationCommand {
         return Command.USER_CREATE;
     }
 
-    public void checkLogin(String login) {
-        var users = userService.getAllUsers();
-        for (User user : users
-        ) {
-            if (user.getLogin().equals(login)) {
-                throw new IllegalArgumentException("User with name: %s already exists.".formatted(login));
-            }
-        }
-    }
+
 }

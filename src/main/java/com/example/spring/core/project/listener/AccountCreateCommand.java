@@ -1,8 +1,6 @@
 package com.example.spring.core.project.listener;
 
-import com.example.spring.core.project.account.AccountService;
-import com.example.spring.core.project.user.User;
-import com.example.spring.core.project.user.UserService;
+import com.example.spring.core.project.UserAccountService;
 import org.springframework.stereotype.Component;
 
 import java.util.Scanner;
@@ -10,22 +8,18 @@ import java.util.Scanner;
 @Component
 public class AccountCreateCommand implements OperationCommand {
     private final Scanner scanner;
-    private final UserService userService;
-    private final AccountService accountService;
+    private final UserAccountService userAccountService;
 
-    public AccountCreateCommand(Scanner scanner, UserService userService, AccountService accountService) {
+    public AccountCreateCommand(Scanner scanner, UserAccountService userAccountService) {
         this.scanner = scanner;
-        this.userService = userService;
-        this.accountService = accountService;
+        this.userAccountService = userAccountService;
     }
 
     @Override
     public void execute() {
         System.out.println("Enter user id to create an account:\n");
         int userId = Integer.parseInt(scanner.nextLine());
-        var user = checkId(userId);
-        var account = accountService.createAccount(user);
-        user.getAccountList().add(account);
+        var account = userAccountService.accountCreate(userId);
         System.out.println("Account for user with id=%s has been created: ".formatted(userId) + account.toString());
     }
 
@@ -34,10 +28,5 @@ public class AccountCreateCommand implements OperationCommand {
         return Command.ACCOUNT_CREATE;
     }
 
-    public User checkId(int id) {
-        var user = userService.findById(id);
-        if (user == null) {
-            throw new IllegalArgumentException("User with id: %d not found".formatted(id));
-        } else return user;
-    }
+
 }
